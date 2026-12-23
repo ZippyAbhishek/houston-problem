@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.quickperf.junit5.QuickPerfTest;
 import org.quickperf.jvm.allocation.AllocationUnit;
 import org.quickperf.jvm.annotations.HeapSize;
+import org.quickperf.jvm.annotations.JvmOptions;
 import org.quickperf.jvm.annotations.MeasureHeapAllocation;
 import org.quickperf.spring.sql.QuickPerfSqlConfig;
 import org.quickperf.sql.annotation.*;
@@ -32,6 +33,7 @@ public class CityServiceTest {
     @AnalyzeSql
     @MeasureHeapAllocation
     @HeapSize(value = 60, unit = AllocationUnit.MEGA_BYTE)
+    @JvmOptions("--add-opens java.base/java.lang=ALL-UNNAMED")
     void should_get_a_city() {
         CityDTO city = service.getByCode("BUE");
 

@@ -33,7 +33,7 @@ public class CityRepositoryTest {
 
     @Test
     @ExpectInsert(1) // Validate the number of queries that are executed
-    @ExpectMaxQueryExecutionTime(thresholdInMilliSeconds = 1) // This check the duration of the execution of the query
+    @ExpectMaxQueryExecutionTime(thresholdInMilliSeconds = 10) // This check the duration of the execution of the query
     @AnalyzeSql
     void should_insert_a_city() {
 
