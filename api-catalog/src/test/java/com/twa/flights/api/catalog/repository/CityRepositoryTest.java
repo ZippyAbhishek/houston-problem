@@ -1,7 +1,6 @@
 package com.twa.flights.api.catalog.repository;
 
 import com.twa.flights.api.catalog.model.City;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.quickperf.junit5.QuickPerfTest;
 import org.quickperf.spring.sql.QuickPerfSqlConfig;
@@ -9,10 +8,6 @@ import org.quickperf.sql.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.MySQLContainer;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.Optional;
 
@@ -20,27 +15,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @Import(QuickPerfSqlConfig.class)
 @QuickPerfTest
-@Testcontainers
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class CityRepositoryTest {
 
     @Autowired
     CityRepository repository;
-
-    public static MySQLContainer container = new MySQLContainer<>("mysql:5.7").withUsername("mysql")
-            .withPassword("mysql").withDatabaseName("catalog").withReuse(true);
-
-    @BeforeAll
-    public static void setUp() {
-        container.start();
-    }
-
-    @DynamicPropertySource
-    static void postgresqlProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", container::getJdbcUrl);
-        registry.add("spring.datasource.username", container::getUsername);
-        registry.add("spring.datasource.password", container::getPassword);
-    }
 
     @Test
     @ExpectSelect(1) // Validate the number of queries that are executed
