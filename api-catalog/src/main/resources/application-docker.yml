@@ -38,6 +38,7 @@ spring:
     sql-migration-separator: __
     sql-migration-suffixes: .sql
     baseline-on-migrate: true
+    validate-on-migrate: false
     schemas: model_mapper_demo
   datasource:
     url: "jdbc:mysql://localhost:3306/model_mapper_demo?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
