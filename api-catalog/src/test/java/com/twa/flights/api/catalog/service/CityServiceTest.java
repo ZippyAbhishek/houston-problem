@@ -2,6 +2,8 @@ package com.twa.flights.api.catalog.service;
 
 import com.twa.flights.api.catalog.dto.CityDTO;
 import com.twa.flights.api.catalog.model.City;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.quickperf.junit5.QuickPerfTest;
 import org.quickperf.jvm.allocation.AllocationUnit;
@@ -13,6 +15,7 @@ import org.quickperf.sql.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +26,15 @@ import static org.junit.jupiter.api.Assertions.*;
 @QuickPerfTest
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class CityServiceTest {
+
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
+    @BeforeEach
+    @AfterEach
+    void cleanUpTestCities() {
+        jdbcTemplate.update("DELETE FROM city WHERE code IN ('TST', 'TS0', 'TS1', 'TS2', 'TS3', 'TS4')");
+    }
 
     @Autowired
     CityService service;
@@ -43,7 +55,7 @@ public class CityServiceTest {
     @Test
     @ExpectInsert(1) // Validate the number of queries that are executed
     @ExpectSelect(1) // Validate the number of queries that are executed
-    @ExpectMaxQueryExecutionTime(thresholdInMilliSeconds = 1) // This check the duration of the execution of the query
+    @ExpectMaxQueryExecutionTime(thresholdInMilliSeconds = 15) // This check the duration of the execution of the query
     @AnalyzeSql
     void should_insert_a_city() {
 

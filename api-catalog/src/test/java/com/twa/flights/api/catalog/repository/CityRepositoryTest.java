@@ -1,6 +1,8 @@
 package com.twa.flights.api.catalog.repository;
 
 import com.twa.flights.api.catalog.model.City;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.quickperf.junit5.QuickPerfTest;
 import org.quickperf.spring.sql.QuickPerfSqlConfig;
@@ -8,6 +10,7 @@ import org.quickperf.sql.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.Optional;
 
@@ -20,6 +23,15 @@ public class CityRepositoryTest {
 
     @Autowired
     CityRepository repository;
+
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
+    @BeforeEach
+    @AfterEach
+    void cleanUpTestCities() {
+        jdbcTemplate.update("DELETE FROM city WHERE code = 'TST'");
+    }
 
     @Test
     @ExpectSelect(1) // Validate the number of queries that are executed
