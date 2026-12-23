@@ -1,4 +1,4 @@
-FROM openjdk:12-alpine
+FROM openjdk:17
 
 COPY target/api-catalog-*.jar application/api-catalog.jar
 

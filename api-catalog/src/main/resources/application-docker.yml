@@ -1,6 +1,8 @@
 management:
-  health.db.enabled: false
-  endpoints:    
+  health:
+    db:
+      enabled: false
+  endpoints:
     web:
       base-path: /
       exposure:
@@ -10,11 +12,10 @@ server:
   port: 6070
   servlet:
     context-path: /api/flights/catalog
-
-jetty:
-  threadPool:
-    maxThreads: 10
-    minThreads: 10
+  jetty:
+    threadPool:
+      maxThreads: 10
+      minThreads: 10
 
 chaos:
   monkey:
@@ -23,32 +24,41 @@ chaos:
       restController: true
     assaults:
       exceptionsActive: true
-      latencyActive: true   
+      latencyActive: true
       latencyRangeStart: 10
-      latencyRangeEnd: 5000 
-       
+      latencyRangeEnd: 5000
+
 spring:
   profiles:
     active: default
-  
   flyway:
     locations: classpath:db/migration
     sql-migration-prefix: V
     repeatable-sql-migration-prefix: R
     sql-migration-separator: __
     sql-migration-suffixes: .sql
+    baseline-on-migrate: true
+    schemas: model_mapper_demo
   datasource:
-    url: "jdbc:mysql://api-catalog-db:3306/flights_catalog?autoReconnect=true"
+    url: "jdbc:mysql://localhost:3306/model_mapper_demo?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
     username: root
-    password: muppet
-    driverClassName: com.mysql.cj.jdbc.Driver
-    validation-query: select 1;
-    maxActive: 100
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-test-query: SELECT 1
+      maximum-pool-size: 100
   jpa:
-    show-sql: false
-    generate-ddl: false    
-    properties:    
+    show-sql: true
+    generate-ddl: true
+    properties:
       hibernate:
-        ejb.naming_strategy: org.hibernate.cfg.ImprovedNamingStrategy                
+        ejb:
+          naming_strategy: org.hibernate.cfg.ImprovedNamingStrategy
         dialect: org.hibernate.dialect.MySQLDialect
-        hbm2ddl.auto: validate
+        hbm2ddl:
+          auto: validate
+        enable_lazy_load_no_trans: true
+
+logging:
+  level:
+    org.flywaydb: debug
