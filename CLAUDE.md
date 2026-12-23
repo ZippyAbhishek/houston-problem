@@ -19,6 +19,11 @@ mvn clean install -f api-catalog/
 make start
 ```
 
+**Note:** The Dockerfile now includes `--add-opens java.base/java.lang=ALL-UNNAMED` JVM argument to fix Orika Mapper compatibility with Java 9+ module system. If running directly with `java -jar`, add this flag:
+```bash
+java --add-opens java.base/java.lang=ALL-UNNAMED -jar application/api-catalog.jar --spring.config.location=classpath:/application-docker.yml
+```
+
 **Stop Docker containers:**
 ```bash
 make stop
